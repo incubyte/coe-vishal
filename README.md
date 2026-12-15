@@ -1,9 +1,13 @@
-# Incubyte CoE
+# coe-vishal
 
-My work for the Incubyte Centre of Excellence program. Each day gets its own folder and one pull request.
+**Track:** Engineering (Staff) · **Start date:** 2026-12-15
 
-| Day | Topic | Folder |
-|-----|-------|--------|
-| 1 | Incubyte culture, feedback and the Staff role | [day-01](day-01/) |
+My Incubyte Centre of Excellence work: one folder per part, one Markdown file per day.
 
-**Rule for Days 2–8:** all code is written by hand, with no AI completion.
+## Index
+
+### Part 1
+
+| Day | Topic | File |
+|-----|-------|------|
+| 1 | Incubyte Culture & Feedback & the Staff Role | [day-01-culture-feedback-staff-role.md](part-1/day-01-culture-feedback-staff-role.md) |
