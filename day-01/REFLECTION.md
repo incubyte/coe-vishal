@@ -1,52 +1,47 @@
-# Day 1 Reflection: one value, one XP practice
+# CoE call share: three minutes, answer first
 
-> Draft for the CoE call. About 60 to 90 seconds when spoken. Rewrite it in
-> your own words and use your own examples.
+> About 380 words, roughly 2.5–3 minutes spoken. Practise once with a
+> timer. If you run long, cut detail from example 3, never from the answer.
 
-## The value: Relentless Pursuit of Quality with Pragmatism
+---
 
-**What it means to me:** I want to hold a high bar without gold-plating. I
-want to ship the smallest thing that is properly done, meaning it is
-tested, readable and easy to change, rather than something big and fragile.
+**[Answer: 20 seconds]**
+For me, Staff-level impact in a client pod means the *whole pod* delivers
+faster and more safely, and the client trusts our judgment, in a way that
+lasts when I step away. It's not about me shipping more code. Today I work
+as a **Tech Lead**, and I want to grow into an **Architect**.
 
-**Why I picked it:** Fowler's *Is High Quality Software Worth the Cost?*
-changed how I see the trade-off. Customers can't see internal quality, so
-it is the first thing to be cut under pressure. But cruft slows every later
-change, and he says it starts costing more than it saved within *weeks*,
-not months. Quality is not something we trade against speed. It is what
-keeps us fast.
+**[Example 1: delivery, 40 seconds]**
+First, making small, safe, frequent delivery normal. Thin slices, a CI
+pipeline under ten minutes, feature flags, TDD. I'd measure it with DORA:
+deployment frequency from fortnightly to daily, lead time from days to hours,
+with change failure rate as the guardrail. We don't get faster by breaking
+things.
 
-**How it will show up in my work:**
-- I leave each file I touch a little cleaner than I found it (the Boy
-  Scout Rule from the pods playbook).
-- I keep PRs small enough that someone can review them in one sitting.
-- When I hit a trade-off, I say it out loud ("I'm deferring X because Y")
-  rather than adding debt nobody knows about.
+**[Example 2: independence, 40 seconds]**
+Second, making the pod independent of me. If only I can release or talk to
+the client's architect, the team is fragile. So I pair, rotate ownership and
+write down how we work. I'd measure it by bus factor (at least two people on
+every critical area), a new joiner merging a PR in their first week, and
+review wait under four hours.
 
-## The XP practice: Test-Driven Development
+**[Example 3: direction, 40 seconds]**
+Third, the Architect step: setting direction for a client domain, like
+integrations. I'd propose one pattern, write the trade-offs as ADRs, agree
+it with stakeholders and help other teams adopt it. I'd measure the time to
+onboard a new integration, incidents in that area, and how many teams adopt
+it without being pushed.
 
-**What it is:** Red, green, refactor. Write one failing test, write the
-least code that passes it, then clean up while the tests stay green.
+**[Close: 20 seconds]**
+All three change how the pod works, not just my output. Each has a number
+the client cares about, and I'd always pair a speed metric with a stability
+metric, with a baseline first. I'd love feedback on which of these is the
+strongest example of Staff-level work.
 
-**Why I picked it:** TDD is the smallest feedback loop in XP. I find out
-in seconds whether my last step worked, not when QA or production tells
-me days later. It also covers several other practices at once: the tests
-make refactoring safe, and they let me integrate continuously.
+---
 
-**How it will show up in my work:**
-- For Days 2 to 8 (code by hand, no AI completion), I will commit after
-  every red, green and refactor cycle, so my git history shows the rhythm.
-- In my Rails work, I will start each feature from a failing request or
-  model spec, not from the controller.
-
-## How the two connect
-
-TDD is how I put the quality value into practice day to day. Small steps
-with fast feedback give a low change failure rate and short lead times, so
-it should also show up in the DORA numbers.
-
-## One feedback rule I'm committing to
-
-When I get review comments, **don't defend or explain, and ask only
-clarifying questions** (Industrial Logic). My first reply to a comment
-will be a question or a thank-you, not a justification.
+**Notes for the call**
+- Lead with the answer. If you're cut off after 20 seconds, the point has
+  still landed.
+- When you get feedback: listen, ask only clarifying questions, don't defend
+  or explain, and say thank you.
