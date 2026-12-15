@@ -9,7 +9,7 @@ to practise saying out loud. Details are in [SUMMARY.md](SUMMARY.md).
 | 2 | Knows the rules for giving and receiving feedback | 30-second answer below; SUMMARY §3–4 | ☐ |
 | 3 | Explains core XP practices and why quality lowers cost | 30-second answer below; SUMMARY §5–6 | ☐ |
 | 4 | Explains the four DORA metrics | 30-second answer below; SUMMARY §7 | ☐ |
-| 5 | Has Claude Code with BEE and Learn working | `claude plugin list` shows `bee@incubyte-plugins` and `learn@incubyte-plugins` enabled; `/bee` and `/learn` respond in a session | ☐ |
+| 5 | Has Claude Code with BEE and Learn working | `claude plugin list` shows `bee@incubyte-plugins` and `learn@incubyte-plugins` enabled; `/bee` and `/learn` respond in a session | ☑ bee 0.6.0, learn 0.1.0 |
 | 6 | Has a COE repository with a first pull request | Day 1 PR open on the COE repo (one PR per day from here on) | ☐ |
 | — | Reflection ready for the CoE call | [REFLECTION.md](REFLECTION.md) | ☐ |
 
