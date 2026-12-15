@@ -10,7 +10,7 @@ to practise saying out loud. Details are in [SUMMARY.md](SUMMARY.md).
 | 3 | Explains core XP practices and why quality lowers cost | 30-second answer below; SUMMARY §5–6 | ☐ |
 | 4 | Explains the four DORA metrics | 30-second answer below; SUMMARY §7 | ☐ |
 | 5 | Has Claude Code with BEE and Learn working | `claude plugin list` shows `bee@incubyte-plugins` and `learn@incubyte-plugins` enabled; `/bee` and `/learn` respond in a session | ☑ bee 0.6.0, learn 0.1.0 |
-| 6 | Has a COE repository with a first pull request | [PR #1](https://github.com/vishalzambre/coe-vishal/pull/1) on the COE repo (one PR per day from here on) | ☑ |
+| 6 | Has a COE repository with a first pull request | [PR #1](https://github.com/incubyte/coe-vishal/pull/1) on the COE repo (one PR per day from here on) | ☑ |
 | — | Reflection ready for the CoE call | [REFLECTION.md](REFLECTION.md) | ☐ |
 
 ---
