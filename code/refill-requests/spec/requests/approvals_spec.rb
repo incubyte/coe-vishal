@@ -22,5 +22,17 @@ RSpec.describe "Approvals", type: :request do
         )
       end
     end
+
+    it "answers 409 when the request is no longer pending" do
+      refill_request.approve!(clinician)
+
+      expect {
+        post "/refill_requests/#{refill_request.id}/approval",
+             params: { clinician_id: clinician.id }, as: :json
+      }.not_to change { refill_request.reload.decided_at }
+
+      expect(response).to have_http_status(:conflict)
+      expect(response.parsed_body.dig("error", "code")).to eq("not_pending")
+    end
   end
 end
