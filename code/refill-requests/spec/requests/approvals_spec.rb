@@ -4,7 +4,7 @@ RSpec.describe "Approvals", type: :request do
   let(:clinic) { Clinic.create!(name: "Riverside Clinic") }
   let(:clinician) { clinic.clinicians.create!(name: "Dr. Mehta") }
   let(:patient) { clinic.patients.create!(name: "Asha Rao") }
-  let(:prescription) { patient.prescriptions.create!(medication: "Atorvastatin 20mg") }
+  let(:prescription) { patient.prescriptions.create!(medication: "Atorvastatin 20mg", refills_remaining: 2) }
   let(:refill_request) { prescription.refill_requests.create! }
 
   describe "POST /refill_requests/:refill_request_id/approval" do
@@ -36,8 +36,6 @@ RSpec.describe "Approvals", type: :request do
     end
 
     it "uses up one of the prescription's remaining refills" do
-      prescription.update!(refills_remaining: 2)
-
       expect {
         post "/refill_requests/#{refill_request.id}/approval",
              params: { clinician_id: clinician.id }, as: :json

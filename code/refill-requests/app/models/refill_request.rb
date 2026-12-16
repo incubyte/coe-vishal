@@ -11,6 +11,7 @@ class RefillRequest < ApplicationRecord
   validates :prescription_id,
             uniqueness: { conditions: -> { pending }, message: "already has a pending refill request" },
             if: :pending?
+  validate :prescription_has_refills_remaining, on: :create
 
   def approve!(clinician)
     raise NotPending, "Refill request #{id} is already #{status}" unless pending?
@@ -24,5 +25,13 @@ class RefillRequest < ApplicationRecord
 
   def as_json(options = nil)
     super({ only: %i[id prescription_id status decided_by_id decided_at created_at] }.merge(options || {}))
+  end
+
+  private
+
+  def prescription_has_refills_remaining
+    return if prescription.nil? || prescription.refills_remaining.positive?
+
+    errors.add(:prescription, :no_refills_remaining, message: "has no refills remaining")
   end
 end
