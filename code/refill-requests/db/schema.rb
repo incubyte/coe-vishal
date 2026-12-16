@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -43,6 +43,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_140000) do
     t.datetime "updated_at", null: false
     t.integer "refills_remaining", default: 0, null: false
     t.index ["patient_id"], name: "index_prescriptions_on_patient_id"
+    t.check_constraint "refills_remaining >= 0", name: "refills_remaining_not_negative"
   end
 
   create_table "refill_requests", force: :cascade do |t|

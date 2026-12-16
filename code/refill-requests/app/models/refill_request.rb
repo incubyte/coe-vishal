@@ -1,6 +1,8 @@
 class RefillRequest < ApplicationRecord
   # Raised when a clinician tries to decide a request that is already decided.
   class NotPending < StandardError; end
+  # Raised when approving would use a refill the prescription does not have.
+  class NoRefillsRemaining < StandardError; end
 
   belongs_to :prescription
   belongs_to :decided_by, class_name: "Clinician", optional: true
@@ -15,6 +17,9 @@ class RefillRequest < ApplicationRecord
 
   def approve!(clinician)
     raise NotPending, "Refill request #{id} is already #{status}" unless pending?
+    unless prescription.refills_remaining.positive?
+      raise NoRefillsRemaining, "Prescription #{prescription_id} has no refills remaining"
+    end
 
     transaction do
       update!(status: :approved, decided_by: clinician, decided_at: Time.current)

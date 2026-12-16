@@ -3,6 +3,10 @@ class ApprovalsController < ApplicationController
     render_error :conflict, code: "not_pending", message: error.message
   end
 
+  rescue_from RefillRequest::NoRefillsRemaining do |error|
+    render_error :unprocessable_content, code: "no_refills_remaining", message: error.message
+  end
+
   def create
     refill_request = RefillRequest.find(params[:refill_request_id])
     clinician = Clinician.find(params.expect(:clinician_id))
