@@ -6,4 +6,5 @@ Rails.application.routes.draw do
   resources :prescriptions, only: [] do
     resources :refill_requests, only: :create
   end
+  resources :refill_requests, only: :show
 end
