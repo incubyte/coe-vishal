@@ -11,3 +11,4 @@ My Incubyte Centre of Excellence work: one folder per part, one Markdown file pe
 | Day | Topic | File |
 |-----|-------|------|
 | 1 | Incubyte Culture & Feedback & the Staff Role | [day-01-culture-feedback-staff-role.md](part-1/day-01-culture-feedback-staff-role.md) |
+| 2 | TDD in Thin Slices - Core First | [day-02-tdd-thin-slices.md](part-1/day-02-tdd-thin-slices.md) |
