@@ -34,5 +34,14 @@ RSpec.describe "Refill requests", type: :request do
       expect(response.parsed_body.dig("error", "code")).to eq("not_found")
       expect(RefillRequest.count).to eq(0)
     end
+
+    it "rejects a second request while one is pending for the same prescription" do
+      post "/prescriptions/#{prescription.id}/refill_requests", as: :json
+      post "/prescriptions/#{prescription.id}/refill_requests", as: :json
+
+      expect(response).to have_http_status(:conflict)
+      expect(response.parsed_body.dig("error", "code")).to eq("duplicate_pending_request")
+      expect(prescription.refill_requests.pending.count).to eq(1)
+    end
   end
 end
