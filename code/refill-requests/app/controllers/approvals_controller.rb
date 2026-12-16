@@ -1,4 +1,8 @@
 class ApprovalsController < ApplicationController
+  rescue_from RefillRequest::NotPending do |error|
+    render_error :conflict, code: "not_pending", message: error.message
+  end
+
   def create
     refill_request = RefillRequest.find(params[:refill_request_id])
     clinician = Clinician.find(params.expect(:clinician_id))
