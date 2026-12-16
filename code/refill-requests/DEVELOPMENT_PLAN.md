@@ -130,14 +130,15 @@ Deliberately **not** decided yet: the error status for a duplicate (band C),
 how a request leaves `pending` (band D), the patient and clinic shape
 (band B).
 
-## Questions to settle while slicing
+## Questions settled while building
 
-- **B:** what is the smallest thing a patient gets value from? Does the
-  clinic need to exist yet, or is it just data?
-- **C:** what makes a request stop being pending? (You can't know until D.)
-- **D:** can a clinician reject as well as approve? Is that its own slice?
-- **E:** does running out block the request, the approval, or both?
-- **F:** which failing test proves the guard from C breaks under concurrency?
+| Question | Answer, and the slice that settled it |
+|---|---|
+| **B:** does the clinic need to exist yet? | Yes, as plain data: a patient belongs to a clinic (slice 3). No clinic endpoints. |
+| **C:** what makes a request stop being pending? | Approval (slice 6). The guard only counts `pending`, so a new request is allowed after approval (slice 8). |
+| **D:** can a clinician reject as well? | Not built: no slice asked for it. |
+| **E:** does running out block the request, the approval, or both? | Both: the request answers 422 (slice 10), and so does the approval if refills ran out after the request was made (slice 11). |
+| **F:** which test proves the guard breaks? | Two threads with a barrier between validation and insert (slice 12); the same pattern for two approvals (slice 13). |
 
 ## Setup
 
