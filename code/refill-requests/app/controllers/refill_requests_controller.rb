@@ -1,9 +1,14 @@
 class RefillRequestsController < ApplicationController
   def create
     prescription = Prescription.find(params[:prescription_id])
-    refill_request = prescription.refill_requests.create!
+    refill_request = prescription.refill_requests.build
 
-    render json: serialize(refill_request), status: :created
+    if refill_request.save
+      render json: serialize(refill_request), status: :created
+    else
+      render_error :conflict, code: "duplicate_pending_request",
+                              message: refill_request.errors.full_messages.to_sentence
+    end
   end
 
   def show
