@@ -1,0 +1,10 @@
+class ApprovalsController < ApplicationController
+  def create
+    refill_request = RefillRequest.find(params[:refill_request_id])
+    clinician = Clinician.find(params.expect(:clinician_id))
+
+    refill_request.approve!(clinician)
+
+    render json: refill_request
+  end
+end

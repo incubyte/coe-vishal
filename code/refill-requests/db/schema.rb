@@ -10,9 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "clinicians", force: :cascade do |t|
+    t.bigint "clinic_id", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["clinic_id"], name: "index_clinicians_on_clinic_id"
+  end
 
   create_table "clinics", force: :cascade do |t|
     t.string "name", null: false
@@ -41,10 +49,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_120000) do
     t.string "status", default: "pending", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "decided_by_id"
+    t.datetime "decided_at"
+    t.index ["decided_by_id"], name: "index_refill_requests_on_decided_by_id"
     t.index ["prescription_id"], name: "index_refill_requests_on_prescription_id"
   end
 
+  add_foreign_key "clinicians", "clinics"
   add_foreign_key "patients", "clinics"
   add_foreign_key "prescriptions", "patients"
+  add_foreign_key "refill_requests", "clinicians", column: "decided_by_id"
   add_foreign_key "refill_requests", "prescriptions"
 end

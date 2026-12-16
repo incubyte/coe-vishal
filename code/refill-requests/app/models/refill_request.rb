@@ -1,10 +1,19 @@
 class RefillRequest < ApplicationRecord
   belongs_to :prescription
+  belongs_to :decided_by, class_name: "Clinician", optional: true
 
-  enum :status, { pending: "pending" }, default: :pending, validate: true
+  enum :status, { pending: "pending", approved: "approved" }, default: :pending, validate: true
 
   # A prescription may have at most one pending refill request.
   validates :prescription_id,
             uniqueness: { conditions: -> { pending }, message: "already has a pending refill request" },
             if: :pending?
+
+  def approve!(clinician)
+    update!(status: :approved, decided_by: clinician, decided_at: Time.current)
+  end
+
+  def as_json(options = nil)
+    super({ only: %i[id prescription_id status decided_by_id decided_at created_at] }.merge(options || {}))
+  end
 end
