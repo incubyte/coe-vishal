@@ -26,5 +26,13 @@ RSpec.describe "Refill requests", type: :request do
         "status" => "pending"
       )
     end
+
+    it "answers 404 with an error code for an unknown prescription" do
+      post "/prescriptions/0/refill_requests", as: :json
+
+      expect(response).to have_http_status(:not_found)
+      expect(response.parsed_body.dig("error", "code")).to eq("not_found")
+      expect(RefillRequest.count).to eq(0)
+    end
   end
 end
