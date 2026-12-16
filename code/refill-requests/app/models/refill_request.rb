@@ -15,7 +15,11 @@ class RefillRequest < ApplicationRecord
   def approve!(clinician)
     raise NotPending, "Refill request #{id} is already #{status}" unless pending?
 
-    update!(status: :approved, decided_by: clinician, decided_at: Time.current)
+    transaction do
+      update!(status: :approved, decided_by: clinician, decided_at: Time.current)
+      # decrement! issues an atomic "SET refills_remaining = refills_remaining - 1".
+      prescription.decrement!(:refills_remaining)
+    end
   end
 
   def as_json(options = nil)
