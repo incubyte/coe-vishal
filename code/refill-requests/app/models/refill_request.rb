@@ -15,13 +15,18 @@ class RefillRequest < ApplicationRecord
             if: :pending?
   validate :prescription_has_refills_remaining, on: :create
 
+  # Approves the request and uses up one of the prescription's refills.
+  #
+  # with_lock reloads the row with SELECT ... FOR UPDATE inside a transaction,
+  # so a simultaneous approval waits here, then sees the request is no longer
+  # pending. Checking before taking the lock would let both through.
   def approve!(clinician)
-    raise NotPending, "Refill request #{id} is already #{status}" unless pending?
-    unless prescription.refills_remaining.positive?
-      raise NoRefillsRemaining, "Prescription #{prescription_id} has no refills remaining"
-    end
+    with_lock do
+      raise NotPending, "Refill request #{id} is already #{status}" unless pending?
+      unless prescription.refills_remaining.positive?
+        raise NoRefillsRemaining, "Prescription #{prescription_id} has no refills remaining"
+      end
 
-    transaction do
       update!(status: :approved, decided_by: clinician, decided_at: Time.current)
       # decrement! issues an atomic "SET refills_remaining = refills_remaining - 1".
       prescription.decrement!(:refills_remaining)
