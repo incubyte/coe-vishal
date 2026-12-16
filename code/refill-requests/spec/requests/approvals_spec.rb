@@ -34,5 +34,14 @@ RSpec.describe "Approvals", type: :request do
       expect(response).to have_http_status(:conflict)
       expect(response.parsed_body.dig("error", "code")).to eq("not_pending")
     end
+
+    it "uses up one of the prescription's remaining refills" do
+      prescription.update!(refills_remaining: 2)
+
+      expect {
+        post "/refill_requests/#{refill_request.id}/approval",
+             params: { clinician_id: clinician.id }, as: :json
+      }.to change { prescription.reload.refills_remaining }.from(2).to(1)
+    end
   end
 end
