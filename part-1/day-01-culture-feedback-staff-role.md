@@ -126,9 +126,24 @@ adopted. Which of these is the strongest example of Staff-level work?"*
 
 ## Reflection
 
-> **TODO (Vishal):** write 3–6 sentences in your own words before ticking
-> the day. Cover what was new to you, what you'd do differently, and how it
-> connects to your past work.
+What was new to me was looking at Staff-level impact beyond technical
+execution. I've spent much of my career solving complex engineering
+problems, improving application performance, designing integrations and
+helping teams deliver. However, the idea that my success should be measured
+by how independently and effectively the entire pod operates is an
+important shift in perspective.
+
+Going forward, I would focus more on making technical decisions visible
+through ADRs, sharing ownership, mentoring engineers and building systems
+that don't depend on a single person. In my previous projects, I've
+improved API performance, addressed architectural bottlenecks and delivered
+complex integrations. I now see how I could have extended that impact by
+making those improvements reusable across teams and creating measurable
+improvements in overall delivery.
+
+This connects directly to my transition from Tech Lead towards Architect:
+moving from being the person who solves difficult problems to the person
+who creates an environment where the team can solve them consistently.
 
 ## AI use
 
@@ -140,8 +155,19 @@ adopted. Which of these is the strongest example of Staff-level work?"*
 - **Checked against sources:** checking my earlier study summary against
   the articles found two missing points from the feedback article, and that
   the DORA guide now lists five metrics. Both are fixed here.
-- **What I corrected:** **TODO (Vishal):** list what you changed in the
-  drafted examples and share.
+- **What I corrected:**
+  - I refined the examples to focus on outcomes for the entire pod rather
+    than presenting individual technical achievements.
+  - I made the delivery improvement example more measurable by connecting
+    it to DORA metrics and balancing delivery speed with stability.
+  - I clarified that pod independence is not simply about documentation,
+    but about distributing knowledge, ownership and decision-making across
+    engineers.
+  - For the Architect example, I shifted the focus from choosing a
+    technical solution to establishing reusable integration patterns,
+    documenting trade-offs through ADRs and getting stakeholder alignment.
+  - I made the three-minute share more conversational and connected each
+    example to measurable business outcomes that matter to the client.
 
 ## Open questions
 
