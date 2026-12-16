@@ -41,5 +41,18 @@ RSpec.describe "Approvals", type: :request do
              params: { clinician_id: clinician.id }, as: :json
       }.to change { prescription.reload.refills_remaining }.from(2).to(1)
     end
+
+    it "answers 422 and leaves the request pending when no refills remain" do
+      refill_request
+      prescription.update!(refills_remaining: 0)
+
+      post "/refill_requests/#{refill_request.id}/approval",
+           params: { clinician_id: clinician.id }, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.dig("error", "code")).to eq("no_refills_remaining")
+      expect(refill_request.reload).to be_pending
+      expect(prescription.reload.refills_remaining).to eq(0)
+    end
   end
 end
