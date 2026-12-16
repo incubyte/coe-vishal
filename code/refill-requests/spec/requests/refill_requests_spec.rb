@@ -43,5 +43,15 @@ RSpec.describe "Refill requests", type: :request do
       expect(response.parsed_body.dig("error", "code")).to eq("duplicate_pending_request")
       expect(prescription.refill_requests.pending.count).to eq(1)
     end
+
+    it "allows a new request once the previous one has been approved" do
+      clinician = clinic.clinicians.create!(name: "Dr. Mehta")
+      prescription.refill_requests.create!.approve!(clinician)
+
+      post "/prescriptions/#{prescription.id}/refill_requests", as: :json
+
+      expect(response).to have_http_status(:created)
+      expect(response.parsed_body).to include("status" => "pending")
+    end
   end
 end
