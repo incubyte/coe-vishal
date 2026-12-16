@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runs everything a slice must pass before its green commit:
+# the specs, RuboCop (rails-omakase style) and Brakeman (security).
+set -euo pipefail
+
+bin/rails db:prepare
+bundle exec rspec
+bin/rubocop
+# bin/brakeman adds --ensure-latest, which needs network access; run the
+# scan itself directly so the check works offline and in CI.
+bundle exec brakeman --quiet --no-pager --exit-on-warn
