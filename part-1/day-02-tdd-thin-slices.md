@@ -31,18 +31,16 @@
 
 ### Elephant Carpaccio on paper
 
-> **TODO (Vishal):** before writing any code, split the feature into 10 or
-> more slices on paper. Photograph or scan the sheet into
-> `part-1/assets/` and embed it here, then type the list below.
-
-| # | Slice (demo-able behaviour) | Why this order |
-|---|---|---|
-| 1 | | |
+The feature split into 13 thin vertical slices before any code, in seven
+bands from walking skeleton to concurrency: see
+[Slices in the development plan](../code/refill-requests/DEVELOPMENT_PLAN.md#slices).
+Slice 5 (★) ends the planner's core slice.
 
 ### Prescription refill request API (Rails, test-first, by hand)
 
-Code: [`code/refill-requests`](../code/refill-requests). How to run the
-tests: TODO once the app exists.
+Code: [`code/refill-requests`](../code/refill-requests) ·
+[development plan](../code/refill-requests/DEVELOPMENT_PLAN.md) ·
+[how to run the tests](../code/refill-requests/README.md).
 
 Planned order (from the planner):
 1. **Core slice:** one clinic, one patient, a refill request, and a
