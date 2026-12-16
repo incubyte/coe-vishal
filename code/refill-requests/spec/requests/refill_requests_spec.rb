@@ -1,12 +1,30 @@
 require "rails_helper"
 
 RSpec.describe "Refill requests", type: :request do
+  let(:clinic) { Clinic.create!(name: "Riverside Clinic") }
+  let(:patient) { clinic.patients.create!(name: "Asha Rao") }
+  let(:prescription) { patient.prescriptions.create!(medication: "Atorvastatin 20mg") }
+
   describe "POST /prescriptions/:prescription_id/refill_requests" do
     it "creates a pending refill request" do
-      post "/prescriptions/1/refill_requests", as: :json
+      post "/prescriptions/#{prescription.id}/refill_requests", as: :json
 
       expect(response).to have_http_status(:created)
       expect(response.parsed_body).to include("status" => "pending")
+    end
+
+    it "stores the request for the prescription so it can be read back" do
+      post "/prescriptions/#{prescription.id}/refill_requests", as: :json
+      created = response.parsed_body
+
+      get "/refill_requests/#{created.fetch('id')}", as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body).to include(
+        "id" => created.fetch("id"),
+        "prescription_id" => prescription.id,
+        "status" => "pending"
+      )
     end
   end
 end
