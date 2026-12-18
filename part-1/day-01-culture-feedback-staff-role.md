@@ -126,24 +126,7 @@ adopted. Which of these is the strongest example of Staff-level work?"*
 
 ## Reflection
 
-What was new to me was looking at Staff-level impact beyond technical
-execution. I've spent much of my career solving complex engineering
-problems, improving application performance, designing integrations and
-helping teams deliver. However, the idea that my success should be measured
-by how independently and effectively the entire pod operates is an
-important shift in perspective.
-
-Going forward, I would focus more on making technical decisions visible
-through ADRs, sharing ownership, mentoring engineers and building systems
-that don't depend on a single person. In my previous projects, I've
-improved API performance, addressed architectural bottlenecks and delivered
-complex integrations. I now see how I could have extended that impact by
-making those improvements reusable across teams and creating measurable
-improvements in overall delivery.
-
-This connects directly to my transition from Tech Lead towards Architect:
-moving from being the person who solves difficult problems to the person
-who creates an environment where the team can solve them consistently.
+What was new to me was understanding that Staff-level impact is measured by how effectively the entire pod delivers, not just my individual technical contributions. Throughout my career, I've focused on solving complex engineering problems, improving performance and guiding teams. Going forward, I want to focus more on distributing ownership, mentoring engineers, documenting architectural decisions and making teams less dependent on individuals. This is a natural progression from my current Tech Lead role towards becoming an Architect.
 
 ## AI use
 
