@@ -2,6 +2,7 @@
 
 CI.run do
   step "Setup", "bin/setup --skip-server"
+  step "Tests: RSpec", "RAILS_ENV=test bin/rails db:prepare && RAILS_ENV=test bundle exec rspec"
 
   step "Style: Ruby", "bin/rubocop"
 
